@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+				<title>🍕 Food Delivery Express — Доставка еды</title>
+				<link rel="stylesheet" href="style.css">
+</head>
+	<body>
+
+		<button id="theme-toggle" class="theme-btn hidden">🌓 Сменить тему</button>
+
+		<!-- ЭКРАН АВТОРИЗАЦИИ -->
+		<div id="auth-page" class="auth-wrapper">
+			<div class="auth-card">
+				<div class="auth-logo">🍕</div>
+				<h2>Food Delivery Express</h2>
+
+				<div class="auth-tabs">
+					<button id="tab-login" class="tab-btn active">Вход</button>
+					<button id="tab-register" class="tab-btn">Регистрация</button>
+				</div>
+
+				<div class="input-group">
+					<label for="auth-username">Логин</label>
+					<input type="text" id="auth-username" placeholder="Введите ваш логин">
+            </div>
+
+				<div class="input-group">
+					<label for="auth-password">Пароль</label>
+					<input type="password" id="auth-password" placeholder="Введите пароль">
+            </div>
+
+				<button id="auth-submit-btn" class="main-auth-btn">Войти в аккаунт</button>
+				<p id="auth-error" class="error-text"></p>
+			</div>
+		</div>
+
+		<!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+		<div id="app-content" class="app-container hidden">
+			<header>
+				<h1>🍕 Панель заказа еды</h1>
+				<p class="welcome-user">
+					Вы вошли как: <strong id="user-display-name">Guest</strong>
+				</p>
+			</header>
+
+			<main>
+				<section class="catalog-section">
+					<!-- ФОРМА ДОБАВЛЕНИЯ РЕСТОРАНА (CREATE) -->
+					<div class="card" style="margin-bottom: 24px;">
+						<h3>➕ Добавить новый ресторан в каталог</h3>
+						<form id="add-restaurant-form" class="order-form">
+							<input type="text" id="rest-name" placeholder="Название (например: Суши-бар Токио)" required="">
+								<input type="text" id="rest-desc" placeholder="Описание кухни">
+									<input type="text" id="rest-address" placeholder="Адрес (например: ул. Пушкина, д. 10)" required="">
+										<input type="number" id="rest-rating" step="0.1" min="0" max="5" value="4.8" placeholder="Рейтинг (0 - 5)" required="">
+											<button type="submit" class="menu-btn">Добавить ресторан</button>
+										</form>
+					</div>
+
+					<h2>Каталог ресторанов (из SQLite)</h2>
+					<!-- СЮДА JS ЗАГРУЗИТ КАРТОЧКИ ИЗ БАЗЫ (READ ALL) -->
+					<div id="restaurants-grid" class="grid-container"></div>
+				</section>
+
+				<aside class="cart-section">
+					<div class="cart-box">
+						<h2>🛒 Ваша корзина</h2>
+						<ul id="cart-items">
+							<li class="empty-text">Корзина пуста.</li>
+						</ul>
+						<p>
+							<strong>
+								Итого: <span id="total-amount">0</span> ₽
+							</strong>
+						</p>
+
+						<form id="order-form" class="order-form">
+							<h3>Оформление заказа</h3>
+							<input type="text" id="delivery-address" placeholder="Адрес доставки" required="">
+								<button type="submit" class="submit-order-btn">Оформить заказ</button>
+							</form>
+					</div>
+				</aside>
+			</main>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>

@@ -1,0 +1,225 @@
+/* Переменные для СВЕТЛОЙ темы */
+:root {
+    --bg-color: #f0f2f5;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --border-color: #e1e4e8;
+    --accent-color: #ff5722;
+    --input-bg: #f8f9fa;
+}
+
+/* Переменные для ТЕМНОЙ темы */
+body.dark-theme {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --border-color: #2c2c2c;
+    --accent-color: #ff7043;
+    --input-bg: #2d2d2d;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- СТРАНИЦА АВТОРИЗАЦИИ (ФОН И ОБОЛОЧКА) --- */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+
+.auth-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.auth-logo {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.auth-card h2 {
+    margin: 0 0 25px 0;
+    font-size: 24px;
+}
+
+/* Вкладки переключения Вход / Регистрация */
+.auth-tabs {
+    display: flex;
+    background-color: var(--input-bg);
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #777;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    background-color: var(--card-bg);
+    color: var(--accent-color);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* Поля ввода формы */
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #666;
+}
+body.dark-theme .input-group label { color: #aaa; }
+
+.input-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-size: 15px;
+}
+
+.main-auth-btn {
+    width: 100%;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.error-text {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 12px;
+    min-height: 18px;
+}
+
+/* --- ОСНОВНОЙ ИНТЕРФЕЙС ПИЦЦЕРИИ --- */
+.app-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+header h1 { margin: 0; }
+.welcome-user { margin: 0; font-size: 16px; }
+
+main {
+    display: flex;
+    gap: 30px;
+}
+
+.catalog-section { flex: 2; }
+.cart-section { flex: 1; }
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card, .cart-box {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+}
+
+/* Стили для изображений в карточках ресторанов */
+.restaurant-img {
+    width: 100%;             
+    height: 160px;           
+    object-fit: cover;       
+    border-radius: 8px;      
+    margin-bottom: 12px;     
+    display: block;
+}
+
+.menu-btn, .submit-order-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.order-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+
+/* Кнопка смены темы в углу */
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.hidden { display: none !important; }
